@@ -1,0 +1,281 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: rgb(163, 17, 71);
+    color: #333333;
+}
+header {
+    background-color: #960303;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 40px;
+}
+
+header p {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+nav {
+    background-color: #333333;
+    text-align: center;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-size: 18px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+section,
+article,
+aside {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+}
+
+h2 {
+    color: #b30000;
+    text-align: center;
+}
+
+h3 {
+    color: #333333;
+}
+
+#blood-groups ul {
+    list-style-type: square;
+    padding-left: 30px;
+}
+
+#blood-groups li {
+    margin: 8px 0;
+    font-size: 17px;
+}
+
+figure {
+    text-align: center;
+    margin: 30px 0;
+}
+
+figure img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid #b30000;
+}
+
+figcaption {
+    margin-top: 10px;
+    font-style: italic;
+    color: #555555;
+}
+#blood-search form {
+    width: 80%;
+    margin: 20px auto;
+}
+
+#blood-search label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+#blood-search input,
+#blood-search select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+#blood-search button {
+    background-color: #b30000;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#blood-search button:hover {
+    background-color: #800000;
+}
+
+
+#donation-info {
+    border-left: 5px solid #b30000;
+}
+
+#emergency-info {
+    background-color: #fff3f3;
+    border-left: 5px solid #b30000;
+}
+
+#donation-info ol {
+    padding-left: 25px;
+}
+
+#donation-info li {
+    margin: 8px 0;
+}
+
+
+footer {
+    background-color: #333333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+
+@media (max-width: 768px) {
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    nav a {
+        display: block;
+        margin: 10px 0;
+    }
+
+    main {
+        width: 95%;
+    }
+
+    #blood-search form {
+        width: 100%;
+    }
+
+    figure img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+
+
+/* Donor Registration Form */
+
+#donor-registration form {
+    width: 80%;
+    margin: 20px auto;
+}
+
+#donor-registration form label {
+    display: block;
+    margin: 10px 0 6px;
+    font-weight: bold;
+}
+
+#donor-registration input[type="text"],
+#donor-registration input[type="number"],
+#donor-registration input[type="tel"],
+#donor-registration input[type="date"],
+#donor-registration select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+#donor-registration input[type="radio"] {
+    width: auto;
+    margin-right: 5px;
+}
+
+#donor-registration button {
+    background-color: #b30000;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#donor-registration button:hover {
+    background-color: #800000;
+}
+
+
+
+/* Tables (Availability & Donors) */
+
+table,
+#availability table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+#availability th {
+    background-color: #b30000;
+    color: white;
+    padding: 12px;
+    border: 1px solid #dddddd;
+    text-align: center;
+}
+
+td,
+#availability td {
+    padding: 12px;
+    border: 1px solid #dddddd;
+    text-align: center;
+}
+
+tr:nth-child(even),
+#availability tr:nth-child(even) {
+    background-color: #f5f5f5;
+}
+
+tr:hover,
+#availability tr:hover {
+    background-color: #ffe6e6;
+}
+
+
+
+.content-section {
+    line-height: 1.6;
+}
+
+.welcome-user {
+    color: white;
+    margin-right: 20px;
+    font-weight: bold;
+}

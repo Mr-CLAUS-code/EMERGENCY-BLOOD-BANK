@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donor Registration</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+    <h1>Donor Registration</h1>
+    <p>Become a blood donor and help save lives.</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="donor.html">Donor</a>
+    <a href="availability.html">Blood Availability</a>
+</nav>
+<main>
+
+    <section id="donor-registration">
+        <h2>Donor Registration Form</h2>
+
+        <p>
+            Please enter your details below to register as a blood donor.
+        </p>
+
+        <form id="donor-form">
+
+            <label for="donor-name">Full Name:</label>
+            <input type="text" id="donor-name" name="donor-name"
+                   placeholder="Enter your full name" required>
+
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age"
+                   placeholder="Enter your age" required>
+
+            <label>Gender:</label>
+            
+            <label for="male">Male</label>
+            <input type="radio" id="male" name="gender" value="Male">
+            
+            <label for="female">Female</label>
+            <input type="radio" id="female" name="gender" value="Female">
+            
+            <label for="other">Other</label>
+            <input type="radio" id="other" name="gender" value="Other">
+            
+
+            <label for="donor-blood-group">Blood Group:</label>
+            <select id="donor-blood-group" name="donor-blood-group" required>
+                <option value="">Select Blood Group</option>
+                <option value="A+">A Positive (A+)</option>
+                <option value="A-">A Negative (A-)</option>
+                <option value="B+">B Positive (B+)</option>
+                <option value="B-">B Negative (B-)</option>
+                <option value="AB+">AB Positive (AB+)</option>
+                <option value="AB-">AB Negative (AB-)</option>
+                <option value="O+">O Positive (O+)</option>
+                <option value="O-">O Negative (O-)</option>
+            </select>
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone"
+                   placeholder="Enter your phone number" required>
+
+            <label for="location">Location:</label>
+            <input type="text" id="location" name="location"
+                   placeholder="Enter your location" required>
+
+            <label for="last-donation">Last Donation Date:</label>
+            <input type="date" id="last-donation" name="last-donation">
+
+            <label for="availability">Donor Availability:</label>
+            <select id="availability" name="availability">
+                <option value="Available">Available</option>
+                <option value="Not Available">Not Available</option>
+            </select>
+
+            <button type="submit">Register as Donor</button>
+
+        </form>
+    </section>
+
+</main>
+<footer>
+    <p>&copy; 2026 Emergency Blood Bank System</p>
+    <p>Developed as a Web Technology and DBMS project.</p>
+</footer>
+</body>
+
+</html>

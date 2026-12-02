@@ -1,0 +1,80 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Session and Cookie Demo</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Session and Cookie Management</h1>
+        <p>Emergency Blood Bank System</p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Session Information</h2>
+
+            <p>Username: {{ username }}</p>
+
+            <p>Number of Visits: {{ visit_count }}</p>
+        </section>
+
+        <section>
+            <h2>Cookie Information</h2>
+                <form method="POST" action="{% url 'clear_session' %}">
+                    {% csrf_token %}
+
+                    <button type="submit">Clear Session Information</button>
+                </form>
+
+            <p>Current Display Preference: {{ preference }}</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label for="display_preference">
+                    Choose Display Preference:
+                </label>
+
+                <select name="display_preference"
+                        id="display_preference">
+
+                    <option value="light"
+                        {% if preference == 'light' %}selected{% endif %}>
+                        Light
+                    </option>
+
+                    <option value="dark"
+                        {% if preference == 'dark' %}selected{% endif %}>
+                        Dark
+                    </option>
+
+                </select>
+
+                <button type="submit">Save Preference</button>
+
+            </form>
+        </section>
+
+        <section>
+            <a href="{% url 'home' %}">Back to Home</a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Emergency Blood Bank System</p>
+    </footer>
+
+</body>
+</html>

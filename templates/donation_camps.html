@@ -1,0 +1,112 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Camps</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Blood Donation Camps</h1>
+        <p>Join a donation camp and help save lives.</p>
+    </header>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'donor' %}">Donor</a>
+        <a href="{% url 'availability' %}">Blood Availability</a>
+        <a href="{% url 'blood_request' %}">Request Blood</a>
+        <a href="{% url 'donation_camps' %}">Donation Camps</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}">Profile</a>
+            <span class="welcome-user">Welcome, {{ user.username }}</span>
+
+            <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        {% endif %}
+    </nav>
+
+    <main>
+
+        <section>
+            <h2>Upcoming Donation Camps</h2>
+
+            {% if message %}
+                <p>{{ message }}</p>
+            {% endif %}
+
+            {% for camp in camps %}
+                <article>
+                    <h3>{{ camp.camp_name }}</h3>
+
+                    <p><strong>Venue:</strong> {{ camp.venue }}</p>
+                    <p><strong>City:</strong> {{ camp.city }}</p>
+                    <p><strong>Start Date:</strong> {{ camp.start_date|date:"d-m-Y" }}</p>
+                    <p><strong>End Date:</strong> {{ camp.end_date|date:"d-m-Y" }}</p>
+
+                    {% if donor %}
+                        <form method="POST">
+                            {% csrf_token %}
+
+                            <input type="hidden" name="camp_id" value="{{ camp.camp_id }}">
+
+                            <button type="submit">Register for Camp</button>
+                        </form>
+                    {% else %}
+                        <p>Please register as a donor before joining a camp.</p>
+                    {% endif %}
+                </article>
+                <hr>
+            {% empty %}
+                <p>No upcoming donation camps are available.</p>
+            {% endfor %}
+        </section>
+
+        <section>
+            <h2>My Camp Registrations</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No.</th>
+                        <th>Camp Name</th>
+                        <th>Venue</th>
+                        <th>Registration Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for registration in registrations %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ registration.camp.camp_name }}</td>
+                            <td>{{ registration.camp.venue }}</td>
+                            <td>{{ registration.attendance_status }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4">You have not registered for any camps.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Emergency Blood Bank System</p>
+        <p>Developed as a Web Technology and DBMS project.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Availability</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Blood Availability</h1>
+        <p>Check the available blood units in nearby blood banks.</p>
+    </header>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'donor' %}">Donor</a>
+        <a href="{% url 'availability' %}">Blood Availability</a>
+        <a href="{% url 'blood_request' %}">Request Blood</a>
+        <a href="{% url 'donation_camps' %}">Donation Camps</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}">Profile</a>
+            <span class="welcome-user">Welcome, {{ user.username }}</span>
+
+            <form method="POST" action="{% url 'logout' %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'signup' %}">Signup</a>
+            <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </nav>
+
+    <main>
+        <section id="availability">
+
+            <h2>Available Blood Stock</h2>
+
+            <p>
+                Total Blood Stock Records: {{ blood_stock|length }}
+            </p>
+
+            <p>
+                The table below displays available blood units
+                in registered blood banks.
+            </p>
+
+            <form method="GET" action="{% url 'availability' %}">
+
+                <label for="blood_group">Select Blood Group:</label>
+
+                <select name="blood_group" id="blood_group">
+                    <option value="">All Blood Groups</option>
+
+                    <option value="A+" {% if selected_blood_group == 'A+' %}selected{% endif %}>A+</option>
+                    <option value="A-" {% if selected_blood_group == 'A-' %}selected{% endif %}>A-</option>
+                    <option value="B+" {% if selected_blood_group == 'B+' %}selected{% endif %}>B+</option>
+                    <option value="B-" {% if selected_blood_group == 'B-' %}selected{% endif %}>B-</option>
+                    <option value="O+" {% if selected_blood_group == 'O+' %}selected{% endif %}>O+</option>
+                    <option value="O-" {% if selected_blood_group == 'O-' %}selected{% endif %}>O-</option>
+                    <option value="AB+" {% if selected_blood_group == 'AB+' %}selected{% endif %}>AB+</option>
+                    <option value="AB-" {% if selected_blood_group == 'AB-' %}selected{% endif %}>AB-</option>
+                </select>
+
+                <label for="location">Enter Location:</label>
+
+                <input
+                    type="text"
+                    name="location"
+                    id="location"
+                    placeholder="Enter location"
+                    value="{{ selected_location }}"
+                >
+
+                <button type="submit">Search Blood</button>
+
+            </form>
+
+            {% if selected_blood_group or selected_location %}
+                <p>
+                    Showing search results for:
+
+                    {% if selected_blood_group %}
+                        Blood Group: {{ selected_blood_group }}
+                    {% endif %}
+
+                    {% if selected_location %}
+                        Location: {{ selected_location }}
+                    {% endif %}
+                </p>
+            {% endif %}
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No.</th>
+                        <th>Blood Bank</th>
+                        <th>City</th>
+                        <th>Blood Group</th>
+                        <th>Units Available</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for stock in blood_stock %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ stock.blood_bank.bank_name }}</td>
+                            <td>{{ stock.blood_bank.city }}</td>
+                            <td>{{ stock.blood_group }}</td>
+                            <td>{{ stock.units_available }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5">No blood stock available.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Emergency Blood Bank System</p>
+        <p>Developed as a Web Technology and DBMS project.</p>
+    </footer>
+
+</body>
+</html>

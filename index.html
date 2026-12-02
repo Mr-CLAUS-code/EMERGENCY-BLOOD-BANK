@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+        <title>Emergency Blood Bank System</title>
+        <link rel = "stylesheet" href = "style.css">
+    </head>
+    <body>
+        <header>
+            <h1>Emergency Blood Bank System</h1>
+            <p>CONNECTING LIVES, SAVING STORIES</p>
+        </header>
+        <nav>
+            <a href = "index.html">Home</a>
+            <a href = "donor.html">Donor</a>
+            <a href = "availability.html">Blood Availability</a>
+        </nav>
+
+    <main>
+
+    <section id="home" class="content-section">
+        <h2>Welcome to the Emergency Blood Bank System</h2>
+
+        <p>
+            Our system helps connect blood donors with patients who need
+            blood during emergencies. Users can register as donors and
+            check blood availability based on blood group and location.
+        </p>
+    </section>
+
+    <section id="blood-groups">
+    <h2>Available Blood Groups</h2>
+
+    <p>
+        Blood groups commonly used for blood donation and transfusion include:
+    </p>
+
+    <ul>
+        <li>A Positive (A+)</li>
+        <li>A Negative (A-)</li>
+        <li>B Positive (B+)</li>
+        <li>B Negative (B-)</li>
+        <li>AB Positive (AB+)</li>
+        <li>AB Negative (AB-)</li>
+        <li>O Positive (O+)</li>
+        <li>O Negative (O-)</li>
+    </ul>
+</section>
+<figure>
+    <img src="images/blood_donation.png"
+         alt="Blood donation awareness"
+         width="200"
+         height="300">
+
+    <figcaption>
+        Donate blood and help save lives.
+    </figcaption>
+</figure>
+<section id="blood-search">
+    <h2>Emergency Blood Search</h2>
+
+    <p>Enter the required blood group and location to find available blood.</p>
+
+<form id="blood-search-form">
+
+    <label for="blood-group">Blood Group:</label>
+
+    <select id="blood-group" name="blood-group">
+        <option value="">Select Blood Group</option>
+        <option value="A+">A Positive (A+)</option>
+        <option value="A-">A Negative (A-)</option>
+        <option value="B+">B Positive (B+)</option>
+        <option value="B-">B Negative (B-)</option>
+        <option value="AB+">AB Positive (AB+)</option>
+        <option value="AB-">AB Negative (AB-)</option>
+        <option value="O+">O Positive (O+)</option>
+        <option value="O-">O Negative (O-)</option>
+
+    </select>
+
+    <label for="location">Location:</label>
+
+    <input type="text"
+           id="location"
+           name="location"
+           placeholder="Enter your location">
+
+    <button type="button" onclick="searchBlood()">
+        Search Blood
+    </button>
+    <p id="search-result"></p>
+</form>
+</section>
+
+<article id="donation-info">
+    <h2>Why Blood Donation Matters</h2>
+
+    <p>
+        Blood donation is an important way to support patients during
+        emergencies, surgeries, accidents, and medical treatments.
+    </p>
+
+    <h3>Benefits of Blood Donation</h3>
+
+    <ol>
+        <li>Helps patients in emergency situations.</li>
+        <li>Supports hospitals during blood shortages.</li>
+        <li>Helps maintain an adequate blood supply.</li>
+    </ol>
+</article>
+<aside id="emergency-info">
+    <h2>Emergency Information</h2>
+
+    <p>
+        If you need blood urgently, contact the nearest hospital or
+        blood bank and provide the required blood group and location.
+    </p>
+
+    <p>
+        Always verify blood availability and donor eligibility with
+        the concerned medical facility.
+    </p>
+</aside>
+<br><br>
+</main>
+<footer>
+    <p>&copy; 2026 Emergency Blood Bank System</p>
+    <p>Developed as a Web Technology and DBMS project.</p>
+</footer>
+
+<script src="script.js"></script>
+ </body> 
+</html>

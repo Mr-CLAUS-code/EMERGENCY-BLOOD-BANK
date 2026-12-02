@@ -1,0 +1,101 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Blood</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Blood Request</h1>
+        <p>Request blood when you need it.</p>
+    </header>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'donor' %}">Donor</a>
+        <a href="{% url 'availability' %}">Blood Availability</a>
+        <a href="{% url 'blood_request' %}">Request Blood</a>
+        <a href="{% url 'donation_camps' %}">Donation Camps</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}">Profile</a>
+            <span class="welcome-user">Welcome, {{ user.username }}</span>
+            <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        {% endif %}
+    </nav>
+
+    <main>
+        <section>
+            <h2>Submit Your Blood Request</h2>
+
+            {% if success %}
+                <p style="color: green;">
+                    Your blood request has been submitted successfully!
+                </p>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit">Submit Request</button>
+            </form>
+
+<hr>
+
+<h2>My Blood Requests</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>S.No.</th>
+            <th>Blood Group</th>
+            <th>Units Required</th>
+            <th>Location</th>
+            <th>Urgency</th>
+            <th>Status</th>
+            <th>Requested On</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in my_requests %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ item.blood_group }}</td>
+            <td>{{ item.units_required }}</td>
+            <td>{{ item.location }}</td>
+            <td>{{ item.urgency }}</td>
+            <td>{{ item.status }}</td>
+            <td>{{ item.created_at|date:"d-m-Y" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7">You have not submitted any blood requests.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Emergency Blood Bank System</p>
+        <p>Developed as a Web Technology and DBMS project.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+# Python temporary files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Django local database
+db.sqlite3
+
+# Environment variables and secrets
+.env
+.env.*
+
+# User-uploaded files
+media/
+
+# IDE settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# All SQLite database files
+*.sqlite3
+*.db
+
+# Database Browser project file
+*.sqbpro
+
+# Personal/sample donor documents
+ANA.pdf
+ARA.pdf
+SANA.pdf
+SARA.pdf

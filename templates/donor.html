@@ -1,0 +1,305 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donor Registration</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+    <header>
+        <h1>Donor Registration</h1>
+        <p>Become a blood donor and help save lives.</p>
+    </header>
+
+    <nav>
+        {% if messages %}
+        {% for message in messages %}
+                <p class="success-message">
+                    {{ message }}
+                </p>
+        {% endfor %}
+        {% endif %}
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'donor' %}">Donor</a>
+        <a href="{% url 'availability' %}">Blood Availability</a>
+        <a href="{% url 'blood_request' %}">Request Blood</a>
+        <a href="{% url 'donation_camps' %}">Donation Camps</a>
+        {% if user.is_authenticated %}
+        <a href="{% url 'profile' %}">Profile</a>
+
+        <span class="welcome-user">Welcome, {{ user.username }}</span>
+
+        <form method="POST" action="{% url 'logout' %}" style="display: inline;">
+
+            {% csrf_token %}
+
+            <button type="submit">Logout</button>
+        </form>
+
+        {% else %}
+
+        <a href="{% url 'signup' %}">Signup</a>
+        <a href="{% url 'login' %}">Login</a>
+
+        {% endif %}
+
+
+    </nav>
+    <main>
+
+        <section id="donor-registration">
+            <h2>Donor Registration Form</h2>
+
+            <p>
+                Please enter your details below to register as a blood donor.
+            </p>
+
+            <form id="donor-form" method="POST">
+
+                {% csrf_token %}
+
+                <label for="donor-name">Full Name:</label>
+                <input type="text" id="donor-name" name="name" placeholder="Enter your full name" required>
+
+                {{ form.name.errors }}
+
+                <label for="age">Age:</label>
+                <input type="number" id="age" name="age" placeholder="Enter your age" required>
+
+                {{ form.age.errors }}
+
+                <label>Gender:</label>
+
+                <label for="male">Male</label>
+                <input type="radio" id="male" name="gender" value="Male" required>
+
+                <label for="female">Female</label>
+                <input type="radio" id="female" name="gender" value="Female">
+
+                <label for="other">Other</label>
+                <input type="radio" id="other" name="gender" value="Other">
+                {{ form.gender.errors }}
+
+                <label for="donor-blood-group">Blood Group:</label>
+                <select id="donor-blood-group" name="blood_group" required>
+                    <option value="">Select Blood Group</option>
+                    <option value="A+">A Positive (A+)</option>
+                    <option value="A-">A Negative (A-)</option>
+                    <option value="B+">B Positive (B+)</option>
+                    <option value="B-">B Negative (B-)</option>
+                    <option value="AB+">AB Positive (AB+)</option>
+                    <option value="AB-">AB Negative (AB-)</option>
+                    <option value="O+">O Positive (O+)</option>
+                    <option value="O-">O Negative (O-)</option>
+                </select>
+                {{ form.blood_group.errors }}
+
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                {{ form.phone.errors }}
+
+                <label for="location">Location:</label>
+                <input type="text" id="location" name="location" placeholder="Enter your location" required>
+                {{ form.location.errors }}
+
+                <label for="last-donation">Last Donation Date:</label>
+                <input type="date" id="last-donation" name="last_donation">
+                {{ form.last_donation.errors }}
+
+                <label for="availability">Donor Availability:</label>
+                <select id="availability" name="availability">
+                    <option value="Available">Available</option>
+                    <option value="Not Available">Not Available</option>
+                </select>
+                {{ form.availability.errors }}
+
+                <button type="submit">Register as Donor</button>
+
+
+
+
+            </form>
+
+            {% if success %}
+            <p class="success-message">
+                Donor registered successfully!
+            </p>
+            {% endif %}
+
+            <h2>Registered Donors</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No.</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Blood Group</th>
+                        <th>Phone</th>
+                        <th>Location</th>
+                        <th>Last Donation</th>
+                        <th>Availability</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for donor in donors %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ donor.name }}</td>
+                        <td>{{ donor.age }}</td>
+                        <td>{{ donor.gender }}</td>
+                        <td>{{ donor.blood_group }}</td>
+                        <td>{{ donor.phone }}</td>
+                        <td>{{ donor.location }}</td>
+                        <td>{{ donor.last_donation|default:"Not provided" }}</td>
+                        <td>{{ donor.availability }}</td>
+                        <td><a href="{% url 'edit_donor' donor.id %}">Edit</a>
+
+                            <form method="POST" action="{% url 'delete_donor' donor.id %}" style="display: inline;">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                    onclick="return confirm('Are you sure you want to delete this donor?')">
+                                    Delete
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="10">No registered donors found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+<!-- File Upload Section -->
+<section id="file-upload">
+
+    <h2>Upload Your Files</h2>
+
+    <p>Upload documents, images and other permitted files.</p>
+
+    <form method="POST"
+          action="{% url 'upload_file' %}"
+          enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ upload_form.as_p }}
+
+        <button type="submit">Upload File</button>
+
+    </form>
+
+</section>
+
+
+<!-- Uploaded Files Section -->
+<section id="uploaded-files">
+
+    <h2>My Uploaded Files</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Uploaded Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for uploaded_file in uploaded_files %}
+
+            <tr>
+                <td>{{ uploaded_file.title }}</td>
+
+                <td>{{ uploaded_file.get_category_display }}</td>
+
+                <td>{{ uploaded_file.description|default:"No description" }}</td>
+
+                <td>{{ uploaded_file.uploaded_at|date:"d-m-Y" }}</td>
+
+                <td>
+                    <a href="{% url 'download_file' uploaded_file.id %}">
+                        Download
+                    </a>
+                </td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="5">No files uploaded yet.</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+    </table>
+
+</section>
+
+<section id="donation-history">
+
+    <h2>Donation History</h2>
+
+    <p>View your previous blood donations.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>S.No.</th>
+                <th>Donor Name</th>
+                <th>Blood Bank</th>
+                <th>Donation Date</th>
+                <th>Units Donated</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for donation in donations %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ donation.donor.name }}</td>
+                <td>{{ donation.blood_bank.bank_name }}</td>
+                <td>{{ donation.donation_date|date:"d-m-Y" }}</td>
+                <td>{{ donation.units_donated }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No donation history available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</section>
+
+
+    </main>
+    <footer>
+        <p>&copy; 2026 Emergency Blood Bank System</p>
+        <p>Developed as a Web Technology and DBMS project.</p>
+    </footer>
+</body>
+
+</html>

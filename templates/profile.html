@@ -1,0 +1,437 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile | Emergency Blood Bank System</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        .profile-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 820px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .profile-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            width: 170px;
+            height: 170px;
+            margin: 0 auto 20px;
+        }
+
+        .avatar-img {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #b30000;
+            box-shadow: 0 4px 14px rgba(179, 0, 0, 0.2);
+            background-color: #f0f3f6;
+            transition: transform 0.2s ease;
+        }
+
+        .avatar-img:hover {
+            transform: scale(1.02);
+        }
+
+        .profile-card h3 {
+            margin: 10px 0 5px;
+            color: #960303;
+            font-size: 22px;
+        }
+
+        .profile-card p.email {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .badge-info {
+            display: inline-block;
+            background-color: #ffe6e6;
+            color: #b30000;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin: 4px;
+        }
+
+        .profile-stats {
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .profile-stats div {
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        .profile-stats strong {
+            color: #222;
+        }
+
+        .form-section {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-section h2 {
+            margin-top: 0;
+            border-bottom: 2px solid #b30000;
+            padding-bottom: 10px;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #b30000;
+            outline: none;
+        }
+
+        .file-upload-box {
+            border: 2px dashed #b30000;
+            border-radius: 8px;
+            padding: 18px;
+            background-color: #fff9f9;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .file-upload-box input[type="file"] {
+            display: block;
+            margin: 10px auto;
+            border: none;
+            background: none;
+        }
+
+        .file-hint {
+            font-size: 12px;
+            color: #777;
+            margin-top: 4px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        .btn-primary {
+            background-color: #b30000;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: #8a0000;
+        }
+
+        .btn-danger {
+            background-color: #f3f3f3;
+            color: #b30000;
+            padding: 10px 18px;
+            border: 1px solid #b30000;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-danger:hover {
+            background-color: #b30000;
+            color: white;
+        }
+
+        .alert-box {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .alert-success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+        }
+
+        .alert-error {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+        }
+
+        .field-error {
+            color: #c62828;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .preview-badge {
+            display: none;
+            font-size: 11px;
+            background: #2e7d32;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-top: 6px;
+        }
+
+        .nav-avatar-mini {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            vertical-align: middle;
+            margin-right: 6px;
+            border: 1px solid #fff;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Emergency Blood Bank System</h1>
+        <p>CONNECTING LIVES, SAVING STORIES</p>
+    </header>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'donor' %}">Donor</a>
+        <a href="{% url 'availability' %}">Blood Availability</a>
+        <a href="{% url 'blood_request' %}">Request Blood</a>
+        <a href="{% url 'donation_camps' %}">Donation Camps</a>
+        <a href="{% url 'profile' %}" style="font-weight: bold; text-decoration: underline;">Profile</a>
+
+        {% if user.is_authenticated %}
+            <span class="welcome-user">
+                <img src="{{ profile.image_url }}" alt="Avatar" class="nav-avatar-mini">
+                Welcome, {{ user.username }}
+            </span>
+            <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        {% endif %}
+    </nav>
+
+    <main>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert-box {% if message.tags == 'success' %}alert-success{% else %}alert-error{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="profile-container">
+            <!-- Left Side: Profile Card & Quick Actions -->
+            <aside class="profile-card">
+                <div class="avatar-wrapper">
+                    <img id="avatar-preview-img" src="{{ profile.image_url }}" alt="{{ user.username }}'s Avatar" class="avatar-img">
+                    <div id="preview-tag" class="preview-badge">New Preview Selected</div>
+                </div>
+
+                <h3>{{ user.get_full_name|default:user.username }}</h3>
+                <p class="email">{{ user.email|default:"No email provided" }}</p>
+
+                <div>
+                    {% if donor_record %}
+                        <span class="badge-info">Donor: {{ donor_record.blood_group }}</span>
+                        <span class="badge-info">{{ donor_record.availability }}</span>
+                    {% else %}
+                        <span class="badge-info">Standard Member</span>
+                    {% endif %}
+                </div>
+
+                {% if profile.profile_image and 'default_avatar.png' not in profile.profile_image.name %}
+                    <form method="POST" action="{% url 'delete_profile_image' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-danger" onclick="return confirm('Are you sure you want to remove your profile picture?')">
+                            Remove Photo
+                        </button>
+                    </form>
+                {% endif %}
+
+                <div class="profile-stats">
+                    <div><strong>Username:</strong> {{ user.username }}</div>
+                    <div><strong>Joined:</strong> {{ user.date_joined|date:"M d, Y" }}</div>
+                    {% if profile.phone %}
+                        <div><strong>Phone:</strong> {{ profile.phone }}</div>
+                    {% endif %}
+                    <div><strong>Blood Requests:</strong> {{ blood_requests_count }}</div>
+                    {% if donor_record %}
+                        <div><strong>City:</strong> {{ donor_record.location }}</div>
+                    {% endif %}
+                    {% if profile.bio %}
+                        <div style="margin-top: 10px;">
+                            <strong>Bio:</strong>
+                            <p style="margin: 4px 0 0; color: #555; font-style: italic;">{{ profile.bio }}</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </aside>
+
+            <!-- Right Side: Edit Form & Image Upload -->
+            <section class="form-section">
+                <h2>Manage Profile & Photo</h2>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <!-- Upload Image Section -->
+                    <div class="form-group">
+                        <label for="profile-image-input">Profile Picture:</label>
+                        <div class="file-upload-box">
+                            <p style="margin: 0 0 8px; font-weight: 500; color: #960303;">Upload a new profile picture</p>
+                            <input type="file" name="profile_image" id="profile-image-input" accept="image/png, image/jpeg, image/jpg, image/webp" onchange="previewImage(this)">
+                            <p class="file-hint">Supported formats: JPG, JPEG, PNG, WEBP (Max 5 MB)</p>
+                            {% if p_form.profile_image.errors %}
+                                <div class="field-error">{{ p_form.profile_image.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Personal Details -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="{{ u_form.first_name.id_for_label }}">First Name:</label>
+                            {{ u_form.first_name }}
+                            {% if u_form.first_name.errors %}
+                                <div class="field-error">{{ u_form.first_name.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ u_form.last_name.id_for_label }}">Last Name:</label>
+                            {{ u_form.last_name }}
+                            {% if u_form.last_name.errors %}
+                                <div class="field-error">{{ u_form.last_name.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="{{ u_form.username.id_for_label }}">Username:</label>
+                            {{ u_form.username }}
+                            {% if u_form.username.errors %}
+                                <div class="field-error">{{ u_form.username.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ u_form.email.id_for_label }}">Email Address:</label>
+                            {{ u_form.email }}
+                            {% if u_form.email.errors %}
+                                <div class="field-error">{{ u_form.email.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ p_form.phone.id_for_label }}">Contact Number:</label>
+                        {{ p_form.phone }}
+                        {% if p_form.phone.errors %}
+                            <div class="field-error">{{ p_form.phone.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ p_form.bio.id_for_label }}">Bio / Notes:</label>
+                        {{ p_form.bio }}
+                        {% if p_form.bio.errors %}
+                            <div class="field-error">{{ p_form.bio.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                        <a href="{% url 'home' %}" style="color: #666; text-decoration: none; font-size: 14px;">Cancel</a>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Emergency Blood Bank System</p>
+        <p>Developed as a Web Technology and DBMS project.</p>
+    </footer>
+
+    <script>
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const previewImg = document.getElementById('avatar-preview-img');
+                    previewImg.src = e.target.result;
+                    const previewTag = document.getElementById('preview-tag');
+                    if (previewTag) {
+                        previewTag.style.display = 'inline-block';
+                    }
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+</body>
+
+</html>
